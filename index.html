@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Atelier Boutique Hotel — Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">A</div>
+                <div>   
+                    <div class="brand-name">L'Atelier</div>
+                    <div class="brand-sub">Boutique Hotel</div>
+                </div>
+            </div>
+
+            <nav class="nav-menu" aria-label="Main Navigation">
+                <button class="nav-item active" data-view="dashboard">
+                    <span class="nav-icon">◈</span>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-view="bookings">
+                    <span class="nav-icon">◷</span>
+                    <span>Bookings</span>
+                </button>
+                <button class="nav-item" data-view="rooms">
+                    <span class="nav-icon">◫</span>
+                    <span>Rooms</span>
+                </button>
+                <button class="nav-item" data-view="guests">
+                    <span class="nav-icon">◎</span>
+                    <span>Guests</span>
+                </button>
+                <button class="nav-item" data-view="services">
+                    <span class="nav-icon">✦</span>
+                    <span>Services</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="today-pill">
+                    <span class="today-label">Today</span>
+                    <span id="sidebar-today" class="today-date"></span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1 id="page-title" class="page-title">Dashboard</h1>
+                    <p id="page-subtitle" class="page-subtitle">Daily occupancy, arrivals, departures, and active stays
+                    </p>
+                </div>
+                <div class="topbar-actions">
+                    <button id="btn-quick-booking" class="btn btn-primary">+ New Booking</button>
+                </div>
+            </header>
+
+            <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+            <!-- DASHBOARD VIEW -->
+            <section id="view-dashboard" class="view active">
+                <div class="kpi-grid">
+                    <article class="kpi-card">
+                        <div class="kpi-label">Total Rooms</div>
+                        <div id="kpi-total-rooms" class="kpi-value">—</div>
+                        <div id="kpi-available-sub" class="kpi-sub">Loading...</div>
+                    </article>
+                    <article class="kpi-card kpi-highlight">
+                        <div class="kpi-label">Occupied Today</div>
+                        <div id="kpi-occupied-rooms" class="kpi-value">—</div>
+                        <div class="kpi-sub">Active or checked-in today</div>
+                    </article>
+                    <article class="kpi-card">
+                        <div class="kpi-label">Total Guests</div>
+                        <div id="kpi-total-guests" class="kpi-value">—</div>
+                        <div class="kpi-sub">Registered guest profiles</div>
+                    </article>
+                    <article class="kpi-card">
+                        <div class="kpi-label">Today's Check-ins</div>
+                        <div id="kpi-checkins" class="kpi-value">—</div>
+                        <div class="kpi-sub">Scheduled arrivals</div>
+                    </article>
+                    <article class="kpi-card">
+                        <div class="kpi-label">Today's Check-outs</div>
+                        <div id="kpi-checkouts" class="kpi-value">—</div>
+                        <div class="kpi-sub">Scheduled departures</div>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid">
+                    <section class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Currently Active Stays</h2>
+                                <p class="panel-desc">Checked-in guests not yet checked out</p>
+                            </div>
+                            <button class="btn btn-ghost btn-sm" data-goto="bookings">View all bookings →</button>
+                        </div>
+                        <div id="dash-active-stays" class="table-wrap"></div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Today's Schedule</h2>
+                                <p class="panel-desc">Arrivals &amp; departures for today</p>
+                            </div>
+                        </div>
+                        <div id="dash-today-schedule" class="schedule-list"></div>
+                    </section>
+                </div>
+            </section>
+
+            <!-- BOOKINGS VIEW -->
+            <section id="view-bookings" class="view">
+                <div class="panel">
+                    <div class="panel-header wrap">
+                        <div class="filter-bar">
+                            <div class="filter-group">
+                                <label for="filter-guest">Guest</label>
+                                <select id="filter-guest">
+                                    <option value="">All Guests</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="filter-room">Room</label>
+                                <select id="filter-room">
+                                    <option value="">All Rooms</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="filter-checkin">Check-in Date</label>
+                                <input type="date" id="filter-checkin">
+                            </div>
+                            <div class="filter-group">
+                                <label for="filter-status">Status</label>
+                                <select id="filter-status">
+                                    <option value="">All Statuses</option>
+                                    <option value="Checked-in">Checked-in (Active)</option>
+                                    <option value="Confirmed">Confirmed</option>
+                                    <option value="Checked-out">Checked-out</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <div class="filter-actions">
+                                <button id="btn-clear-filters" class="btn btn-ghost btn-sm">Reset</button>
+                            </div>
+                        </div>
+                        <button id="btn-add-booking" class="btn btn-primary">+ Book a Room</button>
+                    </div>
+                    <div id="bookings-table-wrap" class="table-wrap"></div>
+                </div>
+            </section>
+
+            <!-- ROOMS VIEW -->
+            <section id="view-rooms" class="view">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Room Inventory</h2>
+                            <p class="panel-desc">Manage rooms, nightly rates, and live availability</p>
+                        </div>
+                        <button id="btn-add-room" class="btn btn-primary">+ Add Room</button>
+                    </div>
+                    <div id="rooms-table-wrap" class="table-wrap"></div>
+                </div>
+            </section>
+
+            <!-- GUESTS VIEW -->
+            <section id="view-guests" class="view">
+                <div class="panel">
+                    <div class="panel-header wrap">
+                        <div class="search-box">
+                            <input type="search" id="guest-search"
+                                placeholder="Search guests by name, email, or phone...">
+                        </div>
+                        <button id="btn-add-guest" class="btn btn-primary">+ Register Guest</button>
+                    </div>
+                    <div id="guests-table-wrap" class="table-wrap"></div>
+                </div>
+            </section>
+
+            <!-- SERVICES VIEW -->
+            <section id="view-services" class="view">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Guest Services &amp; Add-ons</h2>
+                            <p class="panel-desc">Breakfast, spa treatments, airport transfers, and more</p>
+                        </div>
+                        <button id="btn-add-service" class="btn btn-primary">+ Add Service</button>
+                    </div>
+                    <div id="services-table-wrap" class="table-wrap"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL BACKDROP -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal</h3>
+                <button id="modal-close" class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div id="modal-body" class="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
