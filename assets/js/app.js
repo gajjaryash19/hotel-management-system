@@ -121,7 +121,23 @@ function switchView(view) {
 }
 
 document.querySelectorAll('.nav-item').forEach((btn) => {
-    btn.addEventListener('click', () => switchView(btn.dataset.view));
+    btn.addEventListener('click', () => {
+        switchView(btn.dataset.view);
+        document.body.classList.remove('sidebar-open');
+    });
+});
+
+const mobileMenuButton = document.getElementById('mobile-menu');
+const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+mobileMenuButton.addEventListener('click', () => document.body.classList.add('sidebar-open'));
+sidebarOverlay.addEventListener('click', () => document.body.classList.remove('sidebar-open'));
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        closeModal();
+        document.body.classList.remove('sidebar-open');
+    }
 });
 
 document.querySelectorAll('[data-goto]').forEach((btn) => {
